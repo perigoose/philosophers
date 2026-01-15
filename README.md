@@ -1,1 +1,9 @@
-# philosophers
+*This project has been created as part of the 42 curriculum by perigoose.*
+
+# Philosophers
+
+## Description
+
+## Instructions
+
+## Resources
