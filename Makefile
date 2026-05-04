@@ -2,28 +2,6 @@ NAME := philo
 
 CC := cc
 CFLAGS := -Wall -Wextra -Werror
-INCLUDES := -Iinclude
-
-# To inspect the code and thoroughly step through it.
-ifdef DEBUG
-	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
-endif
-
-# Behavior closer to normal execution.
-ifdef DEBUG_OPTIMIZED
-	CFLAGS += -O2 -g
-endif
-
-# To look for issues. Least faithful to normal execution.
-ifdef SAN
-	CFLAGS += -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer
-endif
-
-RED := \033[31m
-GREEN := \033[32m
-YELLOW := \033[33m
-BLUE := \033[36m
-RESET_COLOR := \033[0m
 
 SRC_DIR := src
 OBJ_DIR := obj
@@ -37,45 +15,24 @@ DEPS := $(OBJS:%.o=%.d)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@echo "${GREEN}[LINKING] Build $@ binary:${RESET_COLOR}"
-	$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $@
+	@echo "\033[1;32m[LINKING] Build $@ binary\033[m"
+	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
-
-$(OBJ_DIR):
-	@echo "${GREEN}Create $@ directory:${RESET_COLOR}"
-	mkdir -p $@
-
-debug:
-	@echo "${BLUE}-> [DEBUG MODE] <-${RESET_COLOR}"
-	$(MAKE) DEBUG=1
-
-debug_opt:
-	@echo "${BLUE}-> [DEBUG OPTIMIZED MODE] <-${RESET_COLOR}"
-	$(MAKE) DEBUG_OPTIMIZED=1
-
-san:
-	@echo "${BLUE}-> [SANITIZE MODE] <-${RESET_COLOR}"
-	$(MAKE) SAN=1
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 clean:
-	@echo "${RED}clean:${RESET_COLOR}"
+	@echo "\033[1;31mclean\033[m"
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@echo "${RED}fclean:${RESET_COLOR}"
+	@echo "\033[1;31mfclean\033[m"
 	rm -rf $(NAME)
 
 re: fclean all
 
-redebug: fclean debug
-
-redebug_opt: fclean debug_opt
-
-resan: fclean san
-
 -include $(DEPS)
 
-.PHONY:	all debug debug_opt san clean fclean re redebug redebug_opt resan
+.PHONY:	all clean fclean re
