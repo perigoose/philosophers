@@ -3,3 +3,5 @@ philo
 
 .cache
 compile_commands.json
+
+.DS_store
