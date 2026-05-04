@@ -2,6 +2,11 @@ NAME := philo
 
 CC := cc
 CFLAGS := -Wall -Wextra -Werror
+INCLUDES := -Iinclude
+
+ifdef DEBUG
+	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
+endif
 
 SRC_DIR := src
 OBJ_DIR := obj
@@ -18,10 +23,13 @@ $(NAME): $(OBJS)
 	@echo "\033[1;32m[LINKING] Build $@ binary\033[m"
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
-
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
+
+debug:
+	@echo "\033[1;7;36m-> [DEBUG MODE] <-\033[m"
+	$(MAKE) DEBUG=1
 
 clean:
 	@echo "\033[1;31mclean\033[m"
@@ -33,6 +41,8 @@ fclean: clean
 
 re: fclean all
 
+redebug: fclean debug
+
 -include $(DEPS)
 
-.PHONY:	all clean fclean re
+.PHONY:	all debug clean fclean re redebug
