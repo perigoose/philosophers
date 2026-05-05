@@ -42,9 +42,8 @@ static int	init_philos(t_data *data)
 	i = 0;
 	while (i < data->nb_philo)
 	{
+		memset(&data->philos[i], 0, sizeof(t_philo));
 		data->philos[i].id = i + 1;
-		data->philos[i].meals_eaten = 0;
-		data->philos[i].last_meal_at = 0;
 		data->philos[i].data = data;
 		data->philos[i].left_fork = &data->forks[i];
 		data->philos[i].right_fork = &data->forks[(i + 1) % data->nb_philo];
@@ -58,14 +57,7 @@ static int	init_philos(t_data *data)
 
 int	init_simulation(t_data *data)
 {
-	data->ready = 0;
-	data->stop = 0;
-	data->start_at = 0;
-	data->forks = NULL;
-	data->philos = NULL;
-	data->locks_initialized = 0;
-	data->forks_initialized = 0;
-	data->philos_initialized = 0;
+	memset(data, '\0', sizeof(t_data));
 	if (!init_locks(data))
 		return (0);
 	if (!init_forks(data))
