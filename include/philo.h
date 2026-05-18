@@ -15,7 +15,7 @@
 # define MSG_THINK	"\033[3;35mis thinking\033[m"
 # define MSG_DIED	"\033[3;101mdied\033[m"
 
-typedef struct s_data	t_data;
+typedef struct s_table	t_table;
 
 typedef struct s_philo
 {
@@ -26,10 +26,10 @@ typedef struct s_philo
 	pthread_mutex_t	meal_lock;
 	pthread_mutex_t	*left_fork;
 	pthread_mutex_t	*right_fork;
-	t_data			*data;
+	t_table			*table;
 }	t_philo;
 
-struct s_data
+struct s_table
 {
 	int				nb_philo;
 	long			time_to_die;
@@ -53,28 +53,28 @@ struct s_data
 void	eat(t_philo *philo);
 
 // cleanup.c
-void	cleanup(t_data *data);
+void	cleanup(t_table *table);
 
 // init.c
-int		init_simulation(t_data *data);
+int		init_simulation(t_table *table);
 
 // monitor.c
 void	*monitor(void *arg);
 
 // parse.c
-int		parse_args(int argc, char **argv, t_data *data);
+int		parse_args(int argc, char **argv, t_table *table);
 
 // routine.c
 void	*routine(void *arg);
 
 // run.c
-int		run_simulation(t_data *data);
+int		run_simulation(t_table *table);
 
 // utils.c
 long	get_time_ms(void);
-void	wait_ready(t_data *data);
-void	ft_usleep(long ms, t_data *data);
+void	wait_ready(t_table *table);
+void	ft_usleep(long ms, t_table *table);
 void	print_action(t_philo *philo, char *action);
-int		check_stop(t_data *data);
+int		check_stop(t_table *table);
 
 #endif

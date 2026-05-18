@@ -45,9 +45,10 @@ make
 ## Resources
 
 - [Youtube playlist on threads](https://www.youtube.com/watch?v=kCGaRdArSnA&list=PLGU1kcPKHMKi41Py2kqxdvqYE3M9VhCHe)
+- TODO: add oceano
 
 ---
 
 ## AI
 
-*AI chatting was used in this project as a technical mentor, code reviewer and to help define the structure of the project.*
+*An AI chatbot was used in this project as a technical mentor, code reviewer and to help define the structure of the project.*

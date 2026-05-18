@@ -1,61 +1,61 @@
 #include "philo.h"
 
-static void	join_philo_threads(t_data *data)
+static void	join_philo_threads(t_table *table)
 {
 	int	i;
 
 	i = 0;
-	while (i < data->nb_philo)
-		pthread_join(data->philos[i++].thread, NULL);
+	while (i < table->nb_philo)
+		pthread_join(table->philos[i++].thread, NULL);
 }
 
-static void	abort_threads(t_data *data, int nb_created)
+static void	abort_threads(t_table *table, int nb_created)
 {
-	data->nb_philo = nb_created;
-	pthread_mutex_lock(&data->ready_lock);
-	data->ready = 1;
-	pthread_mutex_unlock(&data->ready_lock);
-	join_philo_threads(data);
+	table->nb_philo = nb_created;
+	pthread_mutex_lock(&table->ready_lock);
+	table->ready = 1;
+	pthread_mutex_unlock(&table->ready_lock);
+	join_philo_threads(table);
 }
 
-static int	create_philo_threads(t_data *data)
+static int	create_philo_threads(t_table *table)
 {
 	int	i;
 
 	i = 0;
-	while (i < data->nb_philo)
+	while (i < table->nb_philo)
 	{
-		if (pthread_create(&data->philos[i].thread, NULL, routine,
-				&data->philos[i]))
-			return (abort_threads(data, i), 0);
+		if (pthread_create(&table->philos[i].thread, NULL, routine,
+				&table->philos[i]))
+			return (abort_threads(table, i), 0);
 		i++;
 	}
 	return (1);
 }
 
-int	run_simulation(t_data *data)
+int	run_simulation(t_table *table)
 {
 	pthread_t	monitor_th;
 	int			i;
 
-	if (!create_philo_threads(data))
+	if (!create_philo_threads(table))
 		return (0);
-	if (pthread_create(&monitor_th, NULL, monitor, data))
+	if (pthread_create(&monitor_th, NULL, monitor, table))
 	{
-		pthread_mutex_lock(&data->stop_lock);
-		data->stop = 1;
-		pthread_mutex_unlock(&data->stop_lock);
-		abort_threads(data, data->nb_philo);
+		pthread_mutex_lock(&table->stop_lock);
+		table->stop = 1;
+		pthread_mutex_unlock(&table->stop_lock);
+		abort_threads(table, table->nb_philo);
 		return (0);
 	}
-	data->start_at = get_time_ms();
+	table->start_at = get_time_ms();
 	i = 0;
-	while (i < data->nb_philo)
-		data->philos[i++].last_meal_at = data->start_at;
-	pthread_mutex_lock(&data->ready_lock);
-	data->ready = 1;
-	pthread_mutex_unlock(&data->ready_lock);
-	join_philo_threads(data);
+	while (i < table->nb_philo)
+		table->philos[i++].last_meal_at = table->start_at;
+	pthread_mutex_lock(&table->ready_lock);
+	table->ready = 1;
+	pthread_mutex_unlock(&table->ready_lock);
+	join_philo_threads(table);
 	pthread_join(monitor_th, NULL);
 	return (1);
 }

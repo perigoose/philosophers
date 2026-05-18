@@ -37,7 +37,7 @@ static int	validate_args(int argc, int *args)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_data *data)
+int	parse_args(int argc, char **argv, t_table *table)
 {
 	int	args[5];
 	int	i;
@@ -53,12 +53,12 @@ int	parse_args(int argc, char **argv, t_data *data)
 	}
 	if (!validate_args(argc, args))
 		return (0);
-	data->nb_philo = args[0];
-	data->time_to_die = args[1];
-	data->time_to_eat = args[2];
-	data->time_to_sleep = args[3];
-	data->must_eat = -1;
+	table->nb_philo = args[0];
+	table->time_to_die = args[1];
+	table->time_to_eat = args[2];
+	table->time_to_sleep = args[3];
+	table->must_eat = -1;
 	if (argc == 6)
-		data->must_eat = args[4];
+		table->must_eat = args[4];
 	return (1);
 }
