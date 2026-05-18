@@ -11,7 +11,16 @@ endif
 SRC_DIR := src
 OBJ_DIR := obj
 
-SRC_FILES := $(notdir $(wildcard $(SRC_DIR)/*.c))
+SRC_FILES :=	actions.c \
+				cleanup.c \
+				init.c \
+				main.c \
+				monitor.c \
+				mutex_utils.c \
+				parse.c \
+				routine.c \
+				simulation.c \
+				utils.c
 
 SRCS := $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 OBJS := $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
