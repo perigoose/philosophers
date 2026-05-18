@@ -20,7 +20,7 @@ DEPS := $(OBJS:%.o=%.d)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@echo "\033[1;32m[LINKING] Build $@ binary\033[m"
+	@printf "\033[1;32m[LINKING] Build binary\033[m\n" "$@"
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
@@ -28,15 +28,15 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 debug:
-	@echo "\033[1;7;36m-> [DEBUG MODE] <-\033[m"
+	@printf "\033[1;7;36m-> [DEBUG MODE] <-\033[m\n"
 	$(MAKE) DEBUG=1
 
 clean:
-	@echo "\033[1;31mclean\033[m"
+	@printf "\033[1;31mclean\033[m\n"
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@echo "\033[1;31mfclean\033[m"
+	@printf "\033[1;31mfclean\033[m\n"
 	rm -rf $(NAME)
 
 re: fclean all
