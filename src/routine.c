@@ -6,9 +6,7 @@ static void	think(t_philo *philo)
 	long	last;
 	long	wait;
 
-	pthread_mutex_lock(&philo->meal_lock);
-	last = philo->last_meal_at;
-	pthread_mutex_unlock(&philo->meal_lock);
+	last = get_mtx_long(&philo->meal_lock, &philo->last_meal_at);
 	now = get_time_ms();
 	wait = (philo->table->time_to_die - (now - last)
 			- philo->table->time_to_eat) / 2;

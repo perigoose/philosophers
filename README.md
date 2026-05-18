@@ -45,7 +45,8 @@ make
 ## Resources
 
 - [Youtube playlist on threads](https://www.youtube.com/watch?v=kCGaRdArSnA&list=PLGU1kcPKHMKi41Py2kqxdvqYE3M9VhCHe)
-- TODO: add oceano
+- [Oceano: threads and mutexes](https://www.youtube.com/watch?v=zOpzGHwJ3MU)
+- [Oceano: philosophers project](https://www.youtube.com/watch?v=zOpzGHwJ3MU)
 
 ---
 

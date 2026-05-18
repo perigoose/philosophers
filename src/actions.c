@@ -21,9 +21,7 @@ static void	take_forks(t_philo *philo)
 void	eat(t_philo *philo)
 {
 	take_forks(philo);
-	pthread_mutex_lock(&philo->meal_lock);
-	philo->last_meal_at = get_time_ms();
-	pthread_mutex_unlock(&philo->meal_lock);
+	set_mtx_long(&philo->meal_lock, &philo->last_meal_at, get_time_ms());
 	print_action(philo, MSG_EAT);
 	ft_usleep(philo->table->time_to_eat, philo->table);
 	pthread_mutex_lock(&philo->meal_lock);

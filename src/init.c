@@ -57,7 +57,6 @@ static int	init_philos(t_table *table)
 
 int	init_simulation(t_table *table)
 {
-	memset(table, '\0', sizeof(t_table));
 	if (!init_locks(table))
 		return (0);
 	if (!init_forks(table))
