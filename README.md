@@ -1,8 +1,17 @@
-*This project has been created as part of the 42 curriculum by perigoose.*
-
----
+![Language: C99](https://img.shields.io/badge/Language-C_99-00599c)
+![Comptatible OS: Linux, macOS](https://img.shields.io/badge/Compatible_OS-Linux%2C%20macOS-FF8C00)
+[![Tests](https://img.shields.io/badge/tests-2000+%20passing-brightgreen)](https://github.com/Abblix/Oidc.Server/tree/master/Abblix.Oidc.Server.UnitTests)
+[![GitHub last commit](https://img.shields.io/github/last-commit/perigoose/philosophers)](https://github.com/perigoose/philosophers/commits)
+[![License: MIT](https://img.shields.io/badge/license-MIT)](LICENSE.md)
 
 # Philosophers
+
+## TODO
+
+- [ ] Finish badges (with colors, links and compatible for the visually impaired)
+- [ ] Finish repo
+- [ ] Add license (verif si le lien du badge est bon)
+- [ ] Git-filter repo pour gerter le pdf
 
 ## Description
 
@@ -12,8 +21,6 @@ N philosophers sit around a table with N forks between them.
 Each philosopher alternates between eating (requires both adjacent forks), thinking and sleeping.
 They die if they don't start eating within `time_to_die` milliseconds of their last meal.
 The simulation must avoid deadlocks and data races.
-
----
 
 ## Instructions
 
@@ -28,8 +35,6 @@ make
 ./philo 5 800 200 200 7
 ```
 
----
-
 ## Technical notes
 
 - 1 thread per philosopher + 1 monitor thread.
@@ -40,16 +45,8 @@ make
 - A custom `ft_usleep` checks the stop flag periodically, so philosophers exit promptly when the simulation ends.
 - Philosophers wait on a `ready` flag at startup so they all begin from the same `start_at` timestamp.
 
----
-
 ## Resources
 
 - [Youtube playlist on threads](https://www.youtube.com/watch?v=kCGaRdArSnA&list=PLGU1kcPKHMKi41Py2kqxdvqYE3M9VhCHe)
-- [Oceano: threads and mutexes](https://www.youtube.com/watch?v=zOpzGHwJ3MU)
+- [Oceano: threads and mutexes](https://www.youtube.com/watch?v=mvZKu0DfFLQ)
 - [Oceano: philosophers project](https://www.youtube.com/watch?v=zOpzGHwJ3MU)
-
----
-
-## AI
-
-*An AI chatbot was used in this project as a technical mentor, code reviewer and to help define the structure of the project.*

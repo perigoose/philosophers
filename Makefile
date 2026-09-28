@@ -29,7 +29,7 @@ DEPS := $(OBJS:%.o=%.d)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@printf "\033[1;32m[LINKING] Build binary\033[m\n" "$@"
+	@printf "\033[1;32m[LINKING] Build %s binary \033[m\n" "$@"
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
