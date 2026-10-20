@@ -63,9 +63,9 @@ void	*monitor(void *arg);
 
 // mutex_utils.c
 void	set_mtx_long(pthread_mutex_t *lock, long *field, long value);
-long	get_mtx_long(pthread_mutex_t *lock, long *field);
+long	get_mtx_long(pthread_mutex_t *lock, const long *field);
 void	set_mtx_int(pthread_mutex_t *lock, int *field, int value);
-int		get_mtx_int(pthread_mutex_t *lock, int *field);
+int		get_mtx_int(pthread_mutex_t *lock, const int *field);
 
 // parse.c
 int		parse_args(int argc, char **argv, t_table *table);

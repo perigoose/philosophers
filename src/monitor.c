@@ -11,8 +11,8 @@ static int	check_philo_death(t_philo *philo)
 	{
 		pthread_mutex_lock(&philo->table->print_lock);
 		set_mtx_int(&philo->table->stop_lock, &philo->table->stop, 1);
-		printf("\033[2m%ld\033[m \033[1m%d %s\n",
-			now - philo->table->start_at, philo->id, MSG_DIED);
+		printf("\033[2m%ld\033[m \033[1m%d %s\n", now - philo->table->start_at,
+			philo->id, MSG_DIED);
 		pthread_mutex_unlock(&philo->table->print_lock);
 		return (1);
 	}
