@@ -6,13 +6,6 @@
 
 # Philosophers
 
-## TODO
-
-- [ ] Finish badges (with colors, links and compatible for the visually impaired)
-- [ ] Finish repo
-- [ ] Add license (verif si le lien du badge est bon)
-- [ ] Git-filter repo pour gerter le pdf
-
 ## Description
 
 Dijkstra's [Dining Philosophers problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem), implemented in C with threads and mutexes.
