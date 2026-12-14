@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build with ThreadSanitizer
+        run: make TSAN=1
+      - name: Run scenarios under ThreadSanitizer
+        run: |
+          while read -r args; do
+            echo "./philo $args"
+            ./philo $args </dev/null >/dev/null
+          done <<'EOF'
+          1 800 200 200
+          4 310 200 100
+          4 410 200 200 10
+          5 800 200 200 7
+          5 600 150 150 10
+          200 800 200 200 3
+          EOF
