@@ -11,6 +11,11 @@ ifeq ($(DEBUG),1)
 	CFLAGS += -g3
 endif
 
+ifeq ($(TSAN),1)
+	CFLAGS += -g -fsanitize=thread
+	LDFLAGS += -fsanitize=thread
+endif
+
 # Quiet by default, `make V=1` prints full commands
 ifeq ($(V),1)
 	Q :=
