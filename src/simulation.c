@@ -12,6 +12,7 @@ static void join_philo_threads(table_t* table) {
 }
 
 static void abort_threads(table_t* table, int nb_created) {
+    set_mtx_int(&table->stop_lock, &table->stop, 1);
     table->nb_philo = nb_created;
     set_mtx_int(&table->ready_lock, &table->ready, 1);
     join_philo_threads(table);
@@ -39,7 +40,6 @@ int run_simulation(table_t* table) {
         return 0;
     }
     if (pthread_create(&monitor_th, NULL, monitor, table)) {
-        set_mtx_int(&table->stop_lock, &table->stop, 1);
         abort_threads(table, table->nb_philo);
         return 0;
     }
