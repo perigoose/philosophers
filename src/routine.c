@@ -21,7 +21,7 @@ static void think(philo_t* philo) {
     }
     print_action(philo, MSG_THINK);
     if (wait > 0) {
-        ft_usleep(wait, philo->table);
+        sleep_ms(wait, philo->table);
     }
 }
 
@@ -29,7 +29,7 @@ static void* lonely_routine(philo_t* philo) {
     pthread_mutex_lock(philo->left_fork);
     print_action(philo, MSG_FORK);
     while (!check_stop(philo->table)) {
-        usleep(500);
+        sleep_us(500);
     }
     pthread_mutex_unlock(philo->left_fork);
     return NULL;
@@ -44,7 +44,7 @@ void* routine(void* arg) {
         return lonely_routine(philo);
     }
     if (philo->id % 2 == 0) {
-        ft_usleep(philo->table->time_to_eat / 2, philo->table);
+        sleep_ms(philo->table->time_to_eat / 2, philo->table);
     }
     while (!check_stop(philo->table)) {
         eat(philo);
@@ -52,7 +52,7 @@ void* routine(void* arg) {
             break;
         }
         print_action(philo, MSG_SLEEP);
-        ft_usleep(philo->table->time_to_sleep, philo->table);
+        sleep_ms(philo->table->time_to_sleep, philo->table);
         think(philo);
     }
     return NULL;

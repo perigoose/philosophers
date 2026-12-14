@@ -65,10 +65,11 @@ void* routine(void* arg);
 int run_simulation(table_t* table);
 
 // utils.c
-long get_time_ms(void);
-void wait_ready(table_t* table);
-void ft_usleep(long ms, table_t* table);
-void print_action(philo_t* philo, char* action);
 int check_stop(table_t* table);
+void sleep_us(long us);
+void sleep_ms(long ms, table_t* table);
+void wait_ready(table_t* table);
+long get_time_ms(void);
+void print_action(philo_t* philo, const char* action);
 
 #endif

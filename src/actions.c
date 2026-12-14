@@ -22,7 +22,7 @@ void eat(philo_t* philo) {
     take_forks(philo);
     set_mtx_long(&philo->meal_lock, &philo->last_meal_at, get_time_ms());
     print_action(philo, MSG_EAT);
-    ft_usleep(philo->table->time_to_eat, philo->table);
+    sleep_ms(philo->table->time_to_eat, philo->table);
     pthread_mutex_lock(&philo->meal_lock);
     philo->meals_eaten++;
     pthread_mutex_unlock(&philo->meal_lock);

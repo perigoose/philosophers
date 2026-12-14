@@ -60,7 +60,7 @@ void* monitor(void* arg) {
         if (all_philos_full(table)) {
             return NULL;
         }
-        usleep(500);
+        sleep_us(500);
     }
     return NULL;
 }
