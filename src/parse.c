@@ -42,13 +42,13 @@ static int validate_args_positive(int argc, int* args) {
     i = 0;
     while (i <= 3) {
         if (args[i] <= 0) {
-            printf("'%d' must be strictly positive\n", args[i]);
+            fprintf(stderr, "'%d' must be strictly positive\n", args[i]);
             return 0;
         }
         i++;
     }
     if (argc == 6 && args[4] < 0) {
-        printf("'%d' must be positive\n", args[4]);
+        fprintf(stderr, "'%d' must be positive\n", args[4]);
         return 0;
     }
     return 1;
@@ -59,13 +59,13 @@ int parse_args(int argc, char** argv, table_t* table) {
     int i;
 
     if (argc != 5 && argc != 6) {
-        printf("Usage: <nb_philo> <ttd> <tte> <tts> [nb_meals]\n");
+        fprintf(stderr, "Usage: <nb_philo> <ttd> <tte> <tts> [nb_meals]\n");
         return 0;
     }
     i = 0;
     while (i <= argc - 2) {
         if (!ft_atoi_safe(argv[i + 1], &args[i])) {
-            printf("Error: '%s' is not valid\n", argv[i + 1]);
+            fprintf(stderr, "Error: '%s' is not valid\n", argv[i + 1]);
             return 0;
         }
         i++;
