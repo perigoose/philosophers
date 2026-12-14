@@ -1,4 +1,8 @@
+#include <pthread.h>
+
 #include "philo.h"
+
+#define MSG_EAT "\033[3;33mis eating\033[m"
 
 static void take_forks(philo_t* philo) {
     if (philo->id % 2 == 0) {

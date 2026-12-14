@@ -1,3 +1,5 @@
+#include <pthread.h>
+
 #include "philo.h"
 
 void set_mtx_long(pthread_mutex_t* lock, long* field, long value) {

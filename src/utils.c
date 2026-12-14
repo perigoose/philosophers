@@ -1,3 +1,7 @@
+#include <pthread.h>
+#include <stdio.h>
+#include <sys/time.h>
+
 #include "philo.h"
 
 long get_time_ms(void) {
@@ -8,8 +12,9 @@ long get_time_ms(void) {
 }
 
 void wait_ready(table_t* table) {
-    while (!get_mtx_int(&table->ready_lock, &table->ready))
+    while (!get_mtx_int(&table->ready_lock, &table->ready)) {
         usleep(50);
+    }
 }
 
 void print_action(philo_t* philo, char* action) {
@@ -30,8 +35,9 @@ void ft_usleep(long ms, table_t* table) {
 
     start = get_time_ms();
     while (get_time_ms() - start < ms) {
-        if (check_stop(table))
+        if (check_stop(table)) {
             return;
+        }
         usleep(200);
     }
 }

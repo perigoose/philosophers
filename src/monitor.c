@@ -1,4 +1,9 @@
+#include <pthread.h>
+#include <stdio.h>
+
 #include "philo.h"
+
+#define MSG_DIED "\033[3;101mdied\033[m"
 
 static int check_philo_death(philo_t* philo) {
     long now;
@@ -21,14 +26,17 @@ static int all_philos_full(table_t* table) {
     int i;
     int full_count;
 
-    if (table->must_eat < 0)
+    if (table->must_eat < 0) {
         return 0;
+    }
     i = -1;
     full_count = 0;
-    while (++i < table->nb_philo)
+    while (++i < table->nb_philo) {
         if (get_mtx_int(&table->philos[i].meal_lock, &table->philos[i].meals_eaten) >=
-            table->must_eat)
+            table->must_eat) {
             full_count++;
+        }
+    }
     if (full_count == table->nb_philo) {
         set_mtx_int(&table->stop_lock, &table->stop, 1);
         return 1;
@@ -44,11 +52,14 @@ void* monitor(void* arg) {
     wait_ready(table);
     while (!check_stop(table)) {
         i = 0;
-        while (i < table->nb_philo)
-            if (check_philo_death(&table->philos[i++]))
+        while (i < table->nb_philo) {
+            if (check_philo_death(&table->philos[i++])) {
                 return NULL;
-        if (all_philos_full(table))
+            }
+        }
+        if (all_philos_full(table)) {
             return NULL;
+        }
         usleep(500);
     }
     return NULL;

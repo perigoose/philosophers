@@ -2,18 +2,8 @@
 #define PHILO_H
 
 #include <pthread.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/time.h>
-#include <unistd.h>
 
-#define INT_MAX 2147483647
 #define MSG_FORK "\033[3;31mhas taken a fork\033[m"
-#define MSG_EAT "\033[3;33mis eating\033[m"
-#define MSG_SLEEP "\033[3;34mis sleeping\033[m"
-#define MSG_THINK "\033[3;35mis thinking\033[m"
-#define MSG_DIED "\033[3;101mdied\033[m"
 
 typedef struct table table_t;
 
@@ -71,7 +61,7 @@ int parse_args(int argc, char** argv, table_t* table);
 // routine.c
 void* routine(void* arg);
 
-// run.c
+// simulation.c
 int run_simulation(table_t* table);
 
 // utils.c
